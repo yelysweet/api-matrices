@@ -1,0 +1,51 @@
+@url = https://TU-APP.vercel.app
+# local: http://127.0.0.1:8000
+
+### 1. Login (usuarios: admin / Admin123*  -  alumno / Alumno123*)
+# @name login
+POST {{url}}/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "Admin123*"
+}
+
+###
+@token = {{login.response.body.access_token}}
+
+### 2. Multiplicar matrices
+POST {{url}}/multiplica
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "matriz_a": [[1, 2, 3], [4, 5, 6]],
+  "matriz_b": [[7, 8], [9, 10], [11, 12]]
+}
+
+### 3. Credenciales del usuario
+GET {{url}}/credenciales
+Authorization: Bearer {{token}}
+
+### Error: matrices incompatibles
+POST {{url}}/multiplica
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "matriz_a": [[1, 2], [3, 4]],
+  "matriz_b": [[1], [2], [3]]
+}
+
+### Error: sin token
+GET {{url}}/credenciales
+
+### Error: contraseña incorrecta
+POST {{url}}/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "otra"
+}
