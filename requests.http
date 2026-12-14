@@ -1,14 +1,14 @@
 @url = https://TU-APP.vercel.app
 # local: http://127.0.0.1:8000
 
-### 1. Login (usuarios: admin / Admin123*  -  alumno / Alumno123*)
+### 1. Login (usuarios: admin / admin123  -  random / random123  -  adrian / adrian123)
 # @name login
 POST {{url}}/login
 Content-Type: application/json
 
 {
   "username": "admin",
-  "password": "Admin123*"
+  "password": "admin123"
 }
 
 ###

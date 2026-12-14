@@ -7,7 +7,7 @@ Link publico: https://TU-APP.vercel.app
 - POST /multiplica -> multiplica dos matrices (necesita token)
 - GET /credenciales -> datos del usuario (necesita token)
 
-Usuarios de prueba: admin / Admin123* y alumno / Alumno123*
+Usuarios de prueba: admin / admin123, random / random123 y adrian / adrian123
 
 ## Ejecutar en local
 ```
